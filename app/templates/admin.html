@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin - IRO</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav>
+    <div class="brand">IRO Admin</div>
+    <div>
+      <a href="/dashboard">My Dashboard</a>
+      <a href="/logout">Logout</a>
+    </div>
+  </nav>
+  <div class="container" style="max-width: 900px;">
+    <h1>All Reports</h1>
+    <p class="sub">Review, categorize, and resolve reported issues.</p>
+    <table>
+      <tr><th>ID</th><th>Category</th><th>Description</th><th>Anon</th><th>Status</th><th>Update</th></tr>
+      {% for r in reports %}
+      <tr>
+        <td>{{ r['id'] }}</td>
+        <td>{{ r['category'] }}</td>
+        <td>{{ r['description'][:40] }}{% if r['description']|length > 40 %}...{% endif %}</td>
+        <td>{{ "Yes" if r['anonymous'] else "No" }}</td>
+        <td><span class="badge {{ r['status'] }}">{{ r['status'] }}</span></td>
+        <td>
+          <form method="post" action="/admin/update/{{ r['id'] }}" style="display:flex; gap:6px;">
+            <select name="status" style="margin:0; padding:4px;">
+              <option {% if r['status']=='Pending' %}selected{% endif %}>Pending</option>
+              <option {% if r['status']=='Reviewing' %}selected{% endif %}>Reviewing</option>
+              <option {% if r['status']=='Escalated' %}selected{% endif %}>Escalated</option>
+              <option {% if r['status']=='Resolved' %}selected{% endif %}>Resolved</option>
+            </select>
+            <button type="submit" style="padding:4px 10px;">Save</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6">No reports submitted yet.</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</body>
+</html>

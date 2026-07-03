@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Submit Report - IRO</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav>
+    <div class="brand">IRO</div>
+    <div>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/logout">Logout</a>
+    </div>
+  </nav>
+  <div class="container">
+    <h1>Submit an Issue Report</h1>
+    <p class="sub">Describe the issue. You can choose to stay anonymous.</p>
+    <form method="post" action="/submit">
+      <label>Category</label>
+      <select name="category">
+        <option>Security / Harassment</option>
+        <option>Land / Property Dispute</option>
+        <option>Noise / Environmental</option>
+        <option>Discrimination</option>
+        <option>Infrastructure / Utility</option>
+        <option>Other</option>
+      </select>
+      <label>Description</label>
+      <textarea name="description" placeholder="Explain what happened..." required></textarea>
+      <div class="checkbox-row">
+        <input type="checkbox" name="anonymous" id="anon">
+        <label for="anon" style="margin:0;">Report anonymously</label>
+      </div>
+      <button type="submit">Submit Report</button>
+    </form>
+  </div>
+</body>
+</html>
